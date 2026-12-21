@@ -1,0 +1,12 @@
+#!/usr/bin/env sh
+# ELANTRA CODER convenience launcher.
+# Android Studio may regenerate the standard wrapper JAR. On a CLI machine this
+# launcher obtains the official Gradle wrapper JAR when it is not present.
+set -eu
+APP_HOME=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+JAR="$APP_HOME/gradle/wrapper/gradle-wrapper.jar"
+if [ ! -f "$JAR" ]; then
+  command -v curl >/dev/null 2>&1 || { echo "curl is required once to fetch the Gradle wrapper" >&2; exit 1; }
+  curl -fL "https://raw.githubusercontent.com/gradle/gradle/v8.9.0/gradle/wrapper/gradle-wrapper.jar" -o "$JAR"
+fi
+exec java -classpath "$JAR" org.gradle.wrapper.GradleWrapperMain "$@"

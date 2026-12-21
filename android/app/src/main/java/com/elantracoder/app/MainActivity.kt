@@ -1,3 +1,4 @@
+
 package com.elantracoder.app
 
 import android.Manifest
@@ -64,17 +65,17 @@ class MainActivity : Activity() {
 
         val telemetryOnly =
             previous.link == ObdRepository.LinkState.LIVE &&
-            next.link == ObdRepository.LinkState.LIVE &&
-            previous.message == next.message &&
-            previous.codes == next.codes &&
-            previous.identity == next.identity &&
-            previous.deviceName == next.deviceName &&
-            previous.adapter == next.adapter
+                next.link == ObdRepository.LinkState.LIVE &&
+                previous.message == next.message &&
+                previous.codes == next.codes &&
+                previous.identity == next.identity &&
+                previous.deviceName == next.deviceName &&
+                previous.adapter == next.adapter
 
         val patchOnly =
             currentScreen == "home" &&
-            gauges.isNotEmpty() &&
-            telemetryOnly
+                gauges.isNotEmpty() &&
+                telemetryOnly
 
         state = next
 
@@ -87,7 +88,9 @@ class MainActivity : Activity() {
 
     private val bondReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
-            if (intent?.action != BluetoothDevice.ACTION_BOND_STATE_CHANGED) return
+            if (intent?.action != BluetoothDevice.ACTION_BOND_STATE_CHANGED) {
+                return
+            }
 
             val device: BluetoothDevice? = if (Build.VERSION.SDK_INT >= 33) {
                 intent.getParcelableExtra(
@@ -116,7 +119,9 @@ class MainActivity : Activity() {
 
                 BluetoothDevice.BOND_NONE -> {
                     pendingBond = null
-                    toast("لم يكتمل الاقتران. تحقق من رمز PIN لدى المحول ثم أعد المحاولة")
+                    toast(
+                        "لم يكتمل الاقتران. تحقق من رمز PIN لدى المحول ثم أعد المحاولة"
+                    )
                 }
             }
         }
@@ -299,7 +304,7 @@ class MainActivity : Activity() {
 
         val connected =
             state.link == ObdRepository.LinkState.CONNECTED ||
-            state.link == ObdRepository.LinkState.LIVE
+                state.link == ObdRepository.LinkState.LIVE
 
         page.addView(card(this).apply {
             addView(
@@ -508,18 +513,16 @@ class MainActivity : Activity() {
 
             gauges[id] = gauge
 
-            // تم إصلاح خطأ dp هنا:
-            // نحدد MainActivity صراحةً بدل الاعتماد على مستقبل apply.
             val params = LinearLayout.LayoutParams(
                 0,
                 ViewGroup.LayoutParams.WRAP_CONTENT,
                 1f
             ).apply {
                 setMargins(
-                    this@MainActivity.dp(3),
+                    page.dp(3),
                     0,
-                    this@MainActivity.dp(3),
-                    this@MainActivity.dp(4)
+                    page.dp(3),
+                    page.dp(4)
                 )
             }
 
@@ -546,7 +549,7 @@ class MainActivity : Activity() {
     private fun renderScan() {
         val connected =
             state.link == ObdRepository.LinkState.CONNECTED ||
-            state.link == ObdRepository.LinkState.LIVE
+                state.link == ObdRepository.LinkState.LIVE
 
         val page = screen(
             "الفحص التشخيصي",
@@ -1148,13 +1151,12 @@ class MainActivity : Activity() {
                                     "تعذر بدء الاقتران؛ اقترن بالمحول من إعدادات Bluetooth ثم أعد المحاولة"
                                 )
                             }
-                        } catch (error: SecurityException) {
+                        } catch (_: SecurityException) {
                             toast("إذن Bluetooth Connect مطلوب للاقتران")
                         }
                     }
                 }
 
-                // تم إصلاح خطأ dp هنا أيضًا.
                 val params = LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.WRAP_CONTENT
@@ -1163,7 +1165,7 @@ class MainActivity : Activity() {
                         0,
                         0,
                         0,
-                        this@MainActivity.dp(8)
+                        list.dp(8)
                     )
                 }
 
@@ -1279,7 +1281,9 @@ class MainActivity : Activity() {
 
         if (
             grantResults.isNotEmpty() &&
-            grantResults.all { it == PackageManager.PERMISSION_GRANTED }
+            grantResults.all {
+                it == PackageManager.PERMISSION_GRANTED
+            }
         ) {
             permissionAction?.invoke()
         } else {
